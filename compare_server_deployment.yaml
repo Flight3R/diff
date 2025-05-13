@@ -3,7 +3,7 @@ kind: Deployment
 metadata:
   name: compare-server-deployment
 spec:
-  replicas: 2
+  replicas: 1
   selector:
     matchLabels:
       app: compare-server
@@ -14,23 +14,7 @@ spec:
     spec:
       containers:
         - name: compare-server-container
-          image: 192.168.0.2:5000/compare_server_image:1.0.1
-          env:
-            - name: APP_KEY
-              valueFrom:
-                secretKeyRef:
-                  name: compare-server-secret
-                  key: APP_KEY
-            - name: USERNAME
-              valueFrom:
-                secretKeyRef:
-                  name: compare-server-secret
-                  key: USERNAME
-            - name: PASSWORD
-              valueFrom:
-                secretKeyRef:
-                  name: compare-server-secret
-                  key: PASSWORD
+          image: 192.168.0.2:5000/compare_server_image:1.0.2
           volumeMounts:
             - mountPath: /compare_server/storage
               name: compare-server-pv-storage
