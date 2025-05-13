@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: compare-server-container
-          image: 192.168.0.2:5000/compare_server_image:1.0.2
+          image: 192.168.0.2:5000/compare_server_image:1.0.3
           volumeMounts:
             - mountPath: /compare_server/storage
               name: compare-server-pv-storage
