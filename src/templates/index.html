@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Text Compare</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        textarea {
+            width: 100%;
+            height: 200px;
+            margin-bottom: 10px;
+            font-family: monospace;
+        }
+        .diff {
+            margin-top: 20px;
+            overflow-x: auto;
+        }
+        table.diff {
+            width: 100%;
+            border-collapse: collapse;
+            font-family: monospace;
+        }
+        .diff td, .diff th {
+            vertical-align: top;
+        }
+        .diff th {
+            background-color: #f0f0f0;
+        }
+        .diff_add {
+            background-color: #d4fcdc;
+        }
+        .diff_sub {
+            background-color: #ffd6d6;
+        }
+        .diff_chg {
+            background-color: #fff2b3;
+        }
+    </style>
+</head>
+<body>
+    <h1>Text Compare</h1>
+    <form method="post">
+        <textarea name="text1" placeholder="Enter first text...">{{ text1 }}</textarea>
+        <textarea name="text2" placeholder="Enter second text...">{{ text2 }}</textarea>
+        <button type="submit">Compare</button>
+    </form>
+    {% if diff %}
+    <div class="diff">
+        {{ diff|safe }}
+    </div>
+    {% endif %}
+</body>
+</html>
+
