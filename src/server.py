@@ -2,7 +2,6 @@ from flask import Flask, render_template, request
 import difflib
 import logging
 import sys
-sys.path.append('apptools/src')
 from apptools.src.logger import log, logger
 
 
@@ -34,4 +33,3 @@ def index():
 
 if __name__ == '__main__':
     app.run(host='0.0.0.0', port=8000, debug=True)
-

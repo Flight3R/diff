@@ -2,6 +2,4 @@ src/__pycache__
 src/env
 src/storage
 src/apptools
-docker-build-src
-increment_version.sh
-version
+.codex
