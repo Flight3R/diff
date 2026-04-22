@@ -2,8 +2,8 @@ from flask import Flask, render_template, request
 import difflib
 import logging
 import sys
-from apptools.src.logger import log, logger
 
+from apptools.logger import *
 
 if __name__ == '__main__':
     logger.setLevel(logging.DEBUG)

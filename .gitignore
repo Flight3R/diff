@@ -2,4 +2,5 @@ src/__pycache__
 src/env
 src/storage
 src/apptools
+.env
 .codex

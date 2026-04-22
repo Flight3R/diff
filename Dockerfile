@@ -1,15 +1,6 @@
 FROM python:3.12-slim
-
 WORKDIR /server
-
-COPY src/requirements.txt /tmp/requirements.txt
-
-RUN pip install --no-cache-dir -r /tmp/requirements.txt
-
-COPY src/ /server/
-
-ENV PYTHONPATH=/server:/repositories
-
-EXPOSE 8000
-
+COPY src/ /server
+RUN pip install --upgrade pip
+RUN pip install -r requirements.txt
 CMD ["gunicorn", "-w", "2", "-b", "0.0.0.0:8000", "wsgi:app"]
