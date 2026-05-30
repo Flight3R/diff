@@ -7,5 +7,5 @@ services:
     ports:
       - "30009:8000"
     volumes:
-      - /persistent_volumes/compare_server/storage:/server/storage:Z
+      - /mnt/persistent_volumes/compare_server/storage:/server/storage:Z
     restart: unless-stopped
