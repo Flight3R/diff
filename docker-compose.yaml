@@ -1,10 +1,9 @@
 services:
-  compare_server:
+  compare-server:
     build:
       context: .
-    image: compare_server:local
-    container_name: compare_server
+    image: compare-server:local
     ports:
       - "30009:8000"
     volumes:
-      - /mnt/persistent_volumes/compare_server/storage:/server/storage:Z
+      - /mnt/persistent-volumes/compare-server/storage:/server/storage:Z
