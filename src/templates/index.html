@@ -1,17 +1,69 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Text Compare</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <style>
+        * {
+            box-sizing: border-box;
+        }
         body {
             font-family: Arial, sans-serif;
             padding: 20px;
+            margin: 0 auto;
+            max-width: 1400px;
+            color: #202124;
+        }
+        .inputs {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+        .input-panel {
+            min-width: 0;
+        }
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 6px;
         }
         textarea {
             width: 100%;
             height: 200px;
-            margin-bottom: 10px;
             font-family: monospace;
+            resize: vertical;
+        }
+        .separator {
+            color: #666;
+            font-size: 0.9rem;
+            margin: 10px 0;
+            text-align: center;
+        }
+        input[type="file"] {
+            display: block;
+            width: 100%;
+        }
+        .hint {
+            color: #666;
+            font-size: 0.85rem;
+            margin: 12px 0;
+        }
+        .error {
+            background: #ffe8e8;
+            border: 1px solid #d93025;
+            border-radius: 4px;
+            color: #8b1a12;
+            padding: 10px 12px;
+            margin-bottom: 16px;
+        }
+        button {
+            background: #1a73e8;
+            border: 0;
+            border-radius: 4px;
+            color: white;
+            cursor: pointer;
+            font-size: 1rem;
+            padding: 10px 18px;
         }
         .diff {
             margin-top: 20px;
@@ -37,13 +89,35 @@
         .diff_chg {
             background-color: #fff2b3;
         }
+        @media (max-width: 700px) {
+            .inputs {
+                grid-template-columns: 1fr;
+            }
+        }
     </style>
 </head>
 <body>
-    <h1>Text Compare</h1>
-    <form method="post">
-        <textarea name="text1" placeholder="Enter first text...">{{ text1 }}</textarea>
-        <textarea name="text2" placeholder="Enter second text...">{{ text2 }}</textarea>
+    {% if error %}
+    <div class="error" role="alert">{{ error }}</div>
+    {% endif %}
+    <form method="post" enctype="multipart/form-data">
+        <div class="inputs">
+            <div class="input-panel">
+                <label for="text1">First text</label>
+                <textarea id="text1" name="text1" placeholder="Paste the first text...">{{ text1 }}</textarea>
+                <div class="separator">or upload a file</div>
+                <label for="file1">First file</label>
+                <input id="file1" name="file1" type="file">
+            </div>
+            <div class="input-panel">
+                <label for="text2">Second text</label>
+                <textarea id="text2" name="text2" placeholder="Paste the second text...">{{ text2 }}</textarea>
+                <div class="separator">or upload a file</div>
+                <label for="file2">Second file</label>
+                <input id="file2" name="file2" type="file">
+            </div>
+        </div>
+        <p class="hint">An uploaded UTF-8 text file takes precedence over pasted text. Combined upload limit: 16 MB.</p>
         <button type="submit">Compare</button>
     </form>
     {% if diff %}
@@ -53,4 +127,3 @@
     {% endif %}
 </body>
 </html>
-

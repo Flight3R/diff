@@ -2,8 +2,8 @@ services:
   app:
     build:
       context: .
-    image: compare-server:local
+    image: diff:local
     ports:
       - "30009:8000"
     volumes:
-      - /mnt/persistent-volumes/compare-server/storage:/server/storage:Z
+      - /mnt/persistent-volumes/diff/storage:/server/storage:Z
