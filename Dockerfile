@@ -1,4 +1,4 @@
-FROM python:3.12-slim
+FROM python:latest
 WORKDIR /server
 COPY src/ .
 COPY src/apptools/ apptools/
